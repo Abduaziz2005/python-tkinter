@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Tkinter — 90 Dars + 10 Loyiha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===================== CSS VARIABLES ===================== */
+:root {
+  --bg:        #0d1117;
+  --bg2:       #161b22;
+  --bg3:       #1c2128;
+  --bg4:       #21262d;
+  --border:    #30363d;
+  --ink:       #e6edf3;
+  --ink2:      #8b949e;
+  --ink3:      #484f58;
+  --accent:    #58a6ff;
+  --accent2:   #bc8cff;
+  --accent3:   #ff7b72;
+  --green:     #3fb950;
+  --yellow:    #d29922;
+  --orange:    #f0883e;
+  --r:         12px;
+  /* editor colors */
+  --e-bg:      #1e1e1e;
+  --e-line:    #2d2d2d;
+  --e-kw:      #569cd6;
+  --e-fn:      #dcdcaa;
+  --e-st:      #ce9178;
+  --e-cm:      #6a9955;
+  --e-nm:      #b5cea8;
+  --e-tp:      #4ec9b0;
+  --e-bi:      #9cdcfe;
+  --e-op:      #d4d4d4;
+  --e-ln:      #858585;
+}
+[data-theme="light"] {
+  --bg:        #ffffff;
+  --bg2:       #f6f8fa;
+  --bg3:       #eaeef2;
+  --bg4:       #d0d7de;
+  --border:    #d0d7de;
+  --ink:       #1f2328;
+  --ink2:      #656d76;
+  --ink3:      #9198a1;
+  --accent:    #0969da;
+  --accent2:   #8250df;
+  --accent3:   #cf222e;
+  --green:     #1a7f37;
+  --yellow:    #9a6700;
+  --e-bg:      #f5f5f5;
+  --e-line:    #e8e8e8;
+  --e-kw:      #0000ff;
+  --e-fn:      #795e26;
+  --e-st:      #a31515;
+  --e-cm:      #008000;
+  --e-nm:      #09885a;
+  --e-tp:      #267f99;
+  --e-bi:      #001080;
+  --e-ln:      #999999;
+}
+</style>
+</head>
+<body>
+
+
+<style>
+/* ===================== RESET & BASE ===================== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;}
+a{color:var(--accent);text-decoration:none;}
+button{font-family:'Inter',sans-serif;cursor:pointer;}
+code{font-family:'JetBrains Mono',monospace;}
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+::-webkit-scrollbar-thumb:hover{background:var(--ink3);}
+
+/* ===================== HEADER ===================== */
+.site-header{
+  background:var(--bg2);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:100;
+}
+.header-inner{
+  max-width:1400px;margin:0 auto;
+  padding:.75rem 1.5rem;
+  display:flex;align-items:center;gap:1rem;
+  flex-wrap:wrap;
+}
+.logo{
+  display:flex;align-items:center;gap:.6rem;
+  font-weight:700;font-size:1.1rem;color:var(--ink);
+  white-space:nowrap;
+}
+.logo-icon{
+  width:34px;height:34px;border-radius:8px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:#fff;
+}
+.logo span{color:var(--accent);}
+.header-nav{display:flex;align-items:center;gap:.35rem;flex:1;flex-wrap:wrap;}
+.hnav-btn{
+  padding:.42rem .85rem;border-radius:6px;border:none;
+  background:transparent;color:var(--ink2);font-size:.85rem;font-weight:500;
+  transition:.15s;white-space:nowrap;
+}
+.hnav-btn:hover{background:var(--bg3);color:var(--ink);}
+.hnav-btn.active{background:var(--accent);color:#fff;}
+.header-right{display:flex;align-items:center;gap:.6rem;margin-left:auto;}
+.search-box{
+  display:flex;align-items:center;gap:.4rem;
+  background:var(--bg3);border:1px solid var(--border);border-radius:8px;
+  padding:.38rem .75rem;
+}
+.search-box input{
+  background:none;border:none;outline:none;color:var(--ink);
+  font-size:.82rem;width:160px;font-family:'Inter',sans-serif;
+}
+.search-box input::placeholder{color:var(--ink3);}
+.search-icon{color:var(--ink3);font-size:.85rem;}
+.theme-btn{
+  width:34px;height:34px;border-radius:8px;
+  background:var(--bg3);border:1px solid var(--border);
+  color:var(--ink2);font-size:1rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:.15s;
+}
+.theme-btn:hover{background:var(--bg4);color:var(--ink);}
+.prog-badge{
+  background:rgba(88,166,255,.15);
+  border:1px solid rgba(88,166,255,.3);
+  color:var(--accent);
+  font-family:'JetBrains Mono',monospace;
+  font-size:.72rem;padding:.3rem .7rem;border-radius:100px;
+  white-space:nowrap;
+}
+</style>
+
+
+<style>
+/* ===================== HERO ===================== */
+.hero{
+  background:var(--bg2);
+  border-bottom:1px solid var(--border);
+  padding:3rem 1.5rem 2.5rem;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(88,166,255,.08),transparent);
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:rgba(88,166,255,.1);border:1px solid rgba(88,166,255,.25);
+  color:var(--accent);font-size:.73rem;font-family:'JetBrains Mono',monospace;
+  letter-spacing:.08em;text-transform:uppercase;padding:.3rem .9rem;
+  border-radius:100px;margin-bottom:1.2rem;
+}
+.dot-blink{width:5px;height:5px;background:var(--accent);border-radius:50%;animation:blink 1.8s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero h1{
+  font-size:clamp(2rem,5vw,3.5rem);font-weight:800;
+  line-height:1.05;letter-spacing:-.03em;color:var(--ink);
+  margin-bottom:.9rem;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  color:var(--ink2);font-size:1rem;line-height:1.7;
+  max-width:560px;margin:0 auto 2rem;
+}
+.hero-stats{
+  display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;
+}
+.hstat{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:10px;padding:.85rem 1.4rem;text-align:center;
+  min-width:90px;
+}
+.hstat-n{
+  font-family:'JetBrains Mono',monospace;font-size:1.6rem;
+  font-weight:700;line-height:1;color:var(--ink);
+}
+.hstat-n.c1{color:var(--accent);}
+.hstat-n.c2{color:var(--accent2);}
+.hstat-n.c3{color:var(--green);}
+.hstat-n.c4{color:var(--orange);}
+.hstat-l{font-size:.68rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;margin-top:.3rem;}
+
+/* ===================== MAIN LAYOUT ===================== */
+.app-layout{
+  max-width:1400px;margin:0 auto;
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:0;
+  min-height:calc(100vh - 60px);
+}
+/* ===================== SIDEBAR ===================== */
+.sidebar{
+  background:var(--bg2);
+  border-right:1px solid var(--border);
+  position:sticky;top:53px;
+  height:calc(100vh - 53px);
+  overflow-y:auto;
+  display:flex;flex-direction:column;
+}
+.sb-section{
+  padding:.6rem .75rem .4rem;
+  font-size:.67rem;font-family:'JetBrains Mono',monospace;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);
+  border-top:1px solid var(--border);margin-top:.25rem;
+}
+.sb-section:first-child{border-top:none;margin-top:0;}
+.sb-progress{padding:.7rem 1rem;border-bottom:1px solid var(--border);}
+.sb-prog-bar{height:4px;background:var(--bg4);border-radius:2px;overflow:hidden;}
+.sb-prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;transition:.4s;}
+.sb-prog-txt{
+  font-size:.7rem;color:var(--ink3);font-family:'JetBrains Mono',monospace;
+  display:flex;justify-content:space-between;margin-top:.4rem;
+}
+.sb-nav{list-style:none;padding:.4rem .5rem;}
+.sb-btn{
+  width:100%;display:flex;align-items:center;gap:.55rem;
+  padding:.46rem .7rem;border-radius:7px;border:none;
+  background:transparent;text-align:left;cursor:pointer;
+  font-size:.82rem;color:var(--ink2);transition:.13s;
+  margin-bottom:1px;
+}
+.sb-btn:hover{background:var(--bg3);color:var(--ink);}
+.sb-btn.active{background:rgba(88,166,255,.12);color:var(--accent);font-weight:500;}
+.sb-btn.done .sb-num{background:var(--green)!important;color:#fff!important;}
+.sb-num{
+  min-width:22px;height:18px;background:var(--bg4);border-radius:4px;
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink3);flex-shrink:0;
+}
+.sb-btn.active .sb-num{background:var(--accent);color:#fff;}
+.sb-check{margin-left:auto;color:var(--green);font-size:.7rem;}
+.sb-proj-btn{
+  width:100%;display:flex;align-items:center;gap:.55rem;
+  padding:.46rem .7rem;border-radius:7px;border:none;
+  background:transparent;text-align:left;cursor:pointer;
+  font-size:.82rem;color:var(--ink2);transition:.13s;margin-bottom:1px;
+}
+.sb-proj-btn:hover{background:var(--bg3);color:var(--ink);}
+.sb-proj-btn.active{background:rgba(188,140,255,.12);color:var(--accent2);font-weight:500;}
+.sb-proj-icon{font-size:.9rem;flex-shrink:0;}
+</style>
+
+
+<style>
+/* ===================== CONTENT AREA ===================== */
+.content{padding:2rem 2.5rem;min-width:0;}
+
+/* lesson header */
+.lesson-hdr{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r);padding:1.5rem;
+  margin-bottom:1.5rem;
+  display:flex;align-items:flex-start;gap:1rem;
+  position:relative;overflow:hidden;
+}
+.lesson-hdr::after{
+  content:'';position:absolute;right:0;top:0;bottom:0;width:200px;
+  background:radial-gradient(ellipse at right,rgba(88,166,255,.06),transparent);
+}
+.ln-badge{
+  width:52px;height:52px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1rem;
+  color:#fff;box-shadow:0 4px 16px rgba(88,166,255,.3);
+}
+.ln-badge.proj{background:linear-gradient(135deg,var(--accent2),var(--accent3));}
+.ln-info h2{font-size:1.25rem;font-weight:700;color:var(--ink);margin-bottom:.3rem;}
+.ln-info p{color:var(--ink2);font-size:.88rem;line-height:1.6;}
+.ln-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem;}
+.ln-tag{
+  padding:.2rem .6rem;border-radius:4px;font-size:.68rem;
+  font-family:'JetBrains Mono',monospace;font-weight:500;
+}
+.tag-blue{background:rgba(88,166,255,.12);color:var(--accent);}
+.tag-purple{background:rgba(188,140,255,.12);color:var(--accent2);}
+.tag-green{background:rgba(63,185,80,.12);color:var(--green);}
+.tag-orange{background:rgba(240,136,62,.12);color:var(--orange);}
+
+/* section label */
+.sec-lbl{
+  font-family:'JetBrains Mono',monospace;font-size:.65rem;
+  text-transform:uppercase;letter-spacing:.12em;color:var(--ink3);
+  display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem;
+}
+.sec-lbl::before{
+  content:'';width:20px;height:2px;border-radius:1px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+}
+
+/* ===================== CODE BLOCK ===================== */
+.cblock{border-radius:10px;overflow:hidden;border:1px solid var(--border);margin-bottom:1.5rem;}
+.cbar{
+  background:#161b22;padding:.5rem .9rem;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+.cdots{display:flex;gap:5px;}
+.cd{width:10px;height:10px;border-radius:50%;}
+.cd-r{background:#ff5f57;}.cd-y{background:#febc2e;}.cd-g{background:#28c840;}
+.clang{font-size:.63rem;color:var(--ink3);font-family:'JetBrains Mono',monospace;letter-spacing:.06em;}
+.cbtn{
+  background:var(--bg4);border:1px solid var(--border);
+  color:var(--ink2);padding:.24rem .7rem;border-radius:5px;
+  font-size:.67rem;font-family:'JetBrains Mono',monospace;transition:.15s;
+}
+.cbtn:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.cbtn.ok{background:var(--green);color:#fff;border-color:var(--green);}
+.code-body{background:var(--e-bg);overflow-x:auto;}
+table.ct{border-collapse:collapse;width:100%;min-width:max-content;}
+td.cln{
+  background:rgba(255,255,255,.02);color:var(--e-ln);text-align:right;
+  padding:.05rem .6rem .05rem .8rem;user-select:none;
+  border-right:1px solid #2d2d2d;font-family:'JetBrains Mono',monospace;
+  font-size:.76rem;line-height:1.8;vertical-align:top;min-width:38px;
+}
+td.cc{
+  padding:.05rem .55rem .05rem .9rem;
+  white-space:pre;font-family:'JetBrains Mono',monospace;
+  font-size:.78rem;line-height:1.8;color:#d4d4d4;vertical-align:top;
+}
+.kw{color:var(--e-kw);}
+.fn{color:var(--e-fn);}
+.st{color:var(--e-st);}
+.cm{color:var(--e-cm);font-style:italic;}
+.nm{color:var(--e-nm);}
+.tp{color:var(--e-tp);}
+.bi{color:var(--e-bi);}
+.op{color:var(--e-op);}
+
+/* ===================== EXPLAIN CARDS ===================== */
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;}
+.excard{border-radius:10px;padding:1rem 1.15rem;}
+.ex-blue{background:rgba(88,166,255,.06);border:1px solid rgba(88,166,255,.2);}
+.ex-purple{background:rgba(188,140,255,.06);border:1px solid rgba(188,140,255,.2);}
+.ex-green{background:rgba(63,185,80,.06);border:1px solid rgba(63,185,80,.2);}
+.ex-orange{background:rgba(240,136,62,.06);border:1px solid rgba(240,136,62,.2);}
+.excard h4{font-size:.67rem;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.6rem;}
+.ex-blue h4{color:var(--accent);}
+.ex-purple h4{color:var(--accent2);}
+.ex-green h4{color:var(--green);}
+.ex-orange h4{color:var(--orange);}
+.excard p,.excard li{font-size:.84rem;color:var(--ink2);line-height:1.75;}
+.excard ul{padding-left:.9rem;}
+.excard ul li{margin-bottom:.2rem;}
+.excard code{
+  background:var(--bg4);border:1px solid var(--border);
+  border-radius:3px;padding:.05rem .35rem;
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--accent);
+}
+
+/* ===================== LINE TABLE ===================== */
+.ltbl{width:100%;border-collapse:collapse;margin-bottom:1.5rem;font-size:.84rem;}
+.ltbl th{
+  background:var(--bg3);text-align:left;padding:.55rem .85rem;
+  font-size:.67rem;font-family:'JetBrains Mono',monospace;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);
+  border-bottom:1px solid var(--border);
+}
+.ltbl td{padding:.55rem .85rem;border-bottom:1px solid var(--border);color:var(--ink2);line-height:1.65;vertical-align:top;}
+.ltbl tr:hover td{background:var(--bg3);}
+.ltbl td:first-child{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent2);white-space:nowrap;width:65px;}
+.ltbl td code{background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:.06rem .35rem;font-family:'JetBrains Mono',monospace;font-size:.71rem;color:var(--accent);}
+
+/* ===================== RESULT BOX ===================== */
+.rbox{border-radius:10px;overflow:hidden;border:1px solid rgba(63,185,80,.25);margin-bottom:1.5rem;}
+.rhead{
+  background:rgba(63,185,80,.08);padding:.48rem .9rem;
+  font-family:'JetBrains Mono',monospace;font-size:.66rem;
+  color:var(--green);text-transform:uppercase;letter-spacing:.08em;
+  display:flex;align-items:center;gap:.4rem;
+}
+.rbody{
+  background:rgba(0,0,0,.25);padding:.9rem 1.1rem;
+  font-family:'JetBrains Mono',monospace;font-size:.79rem;
+  color:#3fb950;line-height:1.8;white-space:pre-wrap;
+}
+
+/* ===================== TASK BOX ===================== */
+.taskbox{
+  border-radius:10px;background:rgba(188,140,255,.05);
+  border:1px solid rgba(188,140,255,.2);
+  padding:1rem 1.15rem;margin-bottom:1.5rem;
+}
+.taskbox h4{font-family:'JetBrains Mono',monospace;font-size:.67rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent2);margin-bottom:.65rem;}
+.taskbox ol{padding-left:1.1rem;font-size:.85rem;line-height:1.85;color:var(--ink2);}
+.taskbox ol li{margin-bottom:.25rem;}
+.taskbox code{background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:.06rem .35rem;font-family:'JetBrains Mono',monospace;font-size:.71rem;color:var(--accent);}
+
+/* ===================== NAV ROW ===================== */
+.nav-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:1.5rem;border-top:1px solid var(--border);gap:1rem;margin-top:1rem;
+}
+.nav-prev,.nav-next{
+  padding:.55rem 1.2rem;border-radius:8px;font-weight:600;font-size:.85rem;
+  border:1px solid var(--border);background:transparent;color:var(--ink2);transition:.15s;
+}
+.nav-prev:hover:not(:disabled),.nav-next:hover:not(:disabled){background:var(--bg3);color:var(--ink);border-color:var(--accent);}
+.nav-prev:disabled,.nav-next:disabled{opacity:.25;cursor:not-allowed;}
+.mark-btn{
+  padding:.55rem 1.4rem;border-radius:8px;font-weight:700;font-size:.85rem;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border:none;color:#fff;transition:.2s;
+  box-shadow:0 4px 14px rgba(88,166,255,.25);
+}
+.mark-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(88,166,255,.4);}
+.mark-btn.done{background:var(--bg4);color:var(--green);border:1px solid rgba(63,185,80,.3);box-shadow:none;transform:none;}
+</style>
+
+
+<style>
+/* ===================== EDITOR PANEL ===================== */
+.editor-section{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  overflow:hidden;margin-bottom:1.5rem;
+}
+.editor-tabs{
+  display:flex;align-items:center;background:#161b22;
+  border-bottom:1px solid var(--border);padding:0 .75rem;gap:.25rem;
+}
+.etab{
+  padding:.55rem 1rem;font-size:.8rem;font-family:'JetBrains Mono',monospace;
+  color:var(--ink3);border:none;background:transparent;cursor:pointer;
+  border-bottom:2px solid transparent;transition:.15s;
+}
+.etab.active{color:var(--ink);border-bottom-color:var(--accent);}
+.etab:hover:not(.active){color:var(--ink2);}
+.editor-toolbar{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#1e1e1e;border-bottom:1px solid #2d2d2d;
+  padding:.4rem .75rem;
+}
+.e-tools{display:flex;gap:.4rem;}
+.etool{
+  padding:.28rem .65rem;border-radius:5px;font-size:.72rem;
+  font-family:'JetBrains Mono',monospace;border:1px solid #444;
+  background:#2d2d2d;color:#999;cursor:pointer;transition:.15s;
+}
+.etool:hover{background:#3d3d3d;color:#ccc;}
+.run-btn{
+  padding:.32rem 1rem;border-radius:5px;font-size:.78rem;font-weight:600;
+  background:#4caf50;border:none;color:#fff;cursor:pointer;transition:.15s;
+  display:flex;align-items:center;gap:.4rem;
+}
+.run-btn:hover{background:#43a047;}
+.run-btn .run-icon{font-size:.65rem;}
+.editor-wrap{position:relative;display:flex;}
+.line-nums{
+  background:#1e1e1e;padding:.75rem .55rem .75rem .65rem;
+  font-family:'JetBrains Mono',monospace;font-size:.79rem;line-height:1.8;
+  color:var(--e-ln);text-align:right;user-select:none;min-width:42px;
+  border-right:1px solid #2d2d2d;
+}
+.code-editor{
+  flex:1;background:#1e1e1e;border:none;outline:none;resize:none;
+  font-family:'JetBrains Mono',monospace;font-size:.79rem;line-height:1.8;
+  color:#d4d4d4;padding:.75rem .75rem .75rem .85rem;
+  min-height:200px;tab-size:4;caret-color:#aeafad;
+}
+.code-editor:focus{outline:none;}
+.editor-output{
+  border-top:1px solid var(--border);
+  background:#0d1117;min-height:80px;
+}
+.output-head{
+  padding:.4rem .85rem;font-family:'JetBrains Mono',monospace;font-size:.67rem;
+  color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;
+  border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;
+}
+.output-body{
+  padding:.75rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.79rem;
+  line-height:1.75;color:#4ec9b0;white-space:pre-wrap;min-height:60px;
+}
+.output-err{color:#f48771;}
+.output-hint{color:var(--ink3);font-style:italic;}
+
+/* ===================== STANDALONE PLAYGROUND ===================== */
+.playground-section{padding:2rem 2.5rem;}
+.playground-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;
+}
+.pg-title{font-size:1.3rem;font-weight:700;color:var(--ink);}
+.pg-sub{color:var(--ink2);font-size:.88rem;margin-top:.25rem;}
+.pg-tools{display:flex;gap:.5rem;flex-wrap:wrap;}
+.pg-tool{
+  padding:.4rem .85rem;border-radius:7px;font-size:.82rem;
+  border:1px solid var(--border);background:var(--bg3);color:var(--ink2);
+  cursor:pointer;transition:.15s;
+}
+.pg-tool:hover{background:var(--bg4);color:var(--ink);}
+.pg-tool.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+.pg-big-editor{
+  border:1px solid var(--border);border-radius:var(--r);overflow:hidden;
+  background:var(--e-bg);
+}
+.pg-run-bar{
+  background:#161b22;border-bottom:1px solid var(--border);
+  padding:.55rem 1rem;display:flex;align-items:center;gap:.6rem;
+}
+.pg-filename{
+  font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--ink2);flex:1;
+}
+.pg-textarea{
+  width:100%;min-height:340px;background:#1e1e1e;border:none;outline:none;
+  resize:vertical;font-family:'JetBrains Mono',monospace;font-size:.82rem;
+  line-height:1.8;color:#d4d4d4;padding:1rem;tab-size:4;
+}
+.pg-output{
+  border-top:1px solid var(--border);background:#0a0e17;
+  min-height:120px;padding:1rem;
+  font-family:'JetBrains Mono',monospace;font-size:.82rem;
+  line-height:1.8;color:#4ec9b0;white-space:pre-wrap;
+}
+
+/* ===================== HOME / OVERVIEW ===================== */
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-bottom:2rem;}
+.ov-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  padding:1.25rem;cursor:pointer;transition:.2s;
+}
+.ov-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2);}
+.ov-icon{font-size:1.6rem;margin-bottom:.75rem;}
+.ov-card h3{font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.4rem;}
+.ov-card p{font-size:.83rem;color:var(--ink2);line-height:1.6;}
+.ov-count{font-size:.72rem;font-family:'JetBrains Mono',monospace;color:var(--accent);margin-top:.6rem;}
+
+/* ===================== MISC ===================== */
+.tip-box{
+  border-radius:10px;padding:.9rem 1.1rem;margin-bottom:1.5rem;
+  display:flex;gap:.75rem;align-items:flex-start;
+}
+.tip-blue{background:rgba(88,166,255,.06);border:1px solid rgba(88,166,255,.2);}
+.tip-yellow{background:rgba(210,153,34,.06);border:1px solid rgba(210,153,34,.2);}
+.tip-green{background:rgba(63,185,80,.06);border:1px solid rgba(63,185,80,.2);}
+.tip-red{background:rgba(255,123,114,.06);border:1px solid rgba(255,123,114,.2);}
+.tip-icon{font-size:1rem;flex-shrink:0;margin-top:.05rem;}
+.tip-body{font-size:.84rem;color:var(--ink2);line-height:1.7;}
+.tip-body strong{color:var(--ink);}
+.tip-body code{background:var(--bg4);border:1px solid var(--border);border-radius:3px;padding:.04rem .32rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--accent);}
+
+/* section divider */
+.sdiv{height:1px;background:var(--border);margin:2rem 0;}
+
+/* mobile */
+@media(max-width:960px){
+  .app-layout{grid-template-columns:1fr;}
+  .sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border);}
+  .content{padding:1.25rem;}
+  .explain-grid{grid-template-columns:1fr;}
+  .playground-section{padding:1.25rem;}
+}
+</style>
+
+
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">Tk</div>
+      Python <span>Tkinter</span>
+    </div>
+    <nav class="header-nav">
+      <button class="hnav-btn active" onclick="showView('lessons')">📚 Darslar</button>
+      <button class="hnav-btn" onclick="showView('projects')">🏗️ Loyihalar</button>
+      <button class="hnav-btn" onclick="showView('playground')">⚡ Sandbox</button>
+      <button class="hnav-btn" onclick="showView('cheatsheet')">📋 Cheatsheet</button>
+    </nav>
+    <div class="header-right">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Dars qidirish..." oninput="searchLessons()">
+      </div>
+      <button class="theme-btn" onclick="toggleTheme()" title="Mavzu">🌙</button>
+      <div class="prog-badge" id="headerProgress">0 / 100</div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO (faqat darslar ko'rinishida) -->
+<div id="heroSection" class="hero">
+  <div class="hero-tag"><span class="dot-blink"></span>O'zbek tilida · Python GUI</div>
+  <h1>Python <em>Tkinter</em><br>To'liq Kurs</h1>
+  <p class="hero-sub">0 dan 90 ta dars, 10 ta real loyiha, interaktiv kod redaktori — barchasi bir joyda.</p>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-n c1">90</div><div class="hstat-l">Dars</div></div>
+    <div class="hstat"><div class="hstat-n c2">10</div><div class="hstat-l">Loyiha</div></div>
+    <div class="hstat"><div class="hstat-n c3">200+</div><div class="hstat-l">Topshiriq</div></div>
+    <div class="hstat"><div class="hstat-n c4">⚡</div><div class="hstat-l">Sandbox</div></div>
+  </div>
+</div>
+
+<!-- MAIN APP LAYOUT -->
+<div class="app-layout" id="lessonsView">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebarEl">
+    <div class="sb-progress">
+      <div class="sb-prog-bar"><div class="sb-prog-fill" id="sbFill"></div></div>
+      <div class="sb-prog-txt">
+        <span id="sbDoneCount">0 tugatildi</span>
+        <span id="sbPct">0%</span>
+      </div>
+    </div>
+    <ul class="sb-nav" id="sidebarNav"></ul>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content" id="lessonContent">
+    <!-- JS tomonidan to'ldiriladi -->
+  </main>
+</div>
+
+<!-- PROJECTS VIEW -->
+<div id="projectsView" style="display:none;max-width:1400px;margin:0 auto;padding:2rem 2.5rem;">
+  <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:.5rem;">🏗️ 10 ta Asosiy Loyiha</h2>
+  <p style="color:var(--ink2);font-size:.9rem;margin-bottom:1.5rem;">Har bir loyiha real dastur. Kod yo'riqnomasi va vazifalar bilan.</p>
+  <div class="overview-grid" id="projectsGrid"></div>
+</div>
+
+<!-- PLAYGROUND VIEW -->
+<div id="playgroundView" style="display:none;">
+  <div class="playground-section">
+    <div class="playground-header">
+      <div>
+        <div class="pg-title">⚡ Kod Sandbox</div>
+        <div class="pg-sub">Tkinter kodingizni yozing, simulyatsiya natijasini ko'ring</div>
+      </div>
+      <div class="pg-tools">
+        <button class="pg-tool" onclick="pgClear()">🗑️ Tozala</button>
+        <button class="pg-tool" onclick="pgFormat()">✨ Format</button>
+        <button class="pg-tool" onclick="pgCopy()">📋 Nusxa</button>
+        <button class="pg-tool primary" onclick="pgRun()">▶ Ishga tushir</button>
+      </div>
+    </div>
+    <div class="pg-big-editor">
+      <div class="pg-run-bar">
+        <div class="cdots"><div class="cd cd-r"></div><div class="cd cd-y"></div><div class="cd cd-g"></div></div>
+        <span class="pg-filename">main.py</span>
+        <button class="run-btn" onclick="pgRun()"><span class="run-icon">▶</span> Run</button>
+      </div>
+      <textarea class="pg-textarea" id="pgEditor" spellcheck="false" placeholder="# Bu yerda Tkinter kodingizni yozing
+import tkinter as tk
+
+root = tk.Tk()
+root.title('Mening Dasturim')
+root.geometry('400x300')
+
+label = tk.Label(root, text='Salom, Dunyo!', font=('Arial', 16))
+label.pack(pady=20)
+
+btn = tk.Button(root, text='Bosing', command=lambda: print('Bosildi!'))
+btn.pack()
+
+root.mainloop()"></textarea>
+      <div class="pg-output" id="pgOutput"><span style="color:var(--ink3);font-style:italic">▶ Ishga tushirish uchun yuqoridagi tugmani bosing...</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CHEATSHEET VIEW -->
+<div id="cheatsheetView" style="display:none;max-width:1400px;margin:0 auto;padding:2rem 2.5rem;">
+  <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:1.5rem;">📋 Tkinter Cheat Sheet</h2>
+  <div id="cheatsheetContent"></div>
+</div>
+
+
+
+<!-- JS FILES -->
+<script src="js/lessons-1-10.js"></script>
+<script src="js/lessons-11-20.js"></script>
+<script src="js/lessons-21-30.js"></script>
+<script src="js/lessons-31-40.js"></script>
+<script src="js/lessons-41-50.js"></script>
+<script src="js/lessons-51-60.js"></script>
+<script src="js/lessons-61-70.js"></script>
+<script src="js/lessons-71-80.js"></script>
+<script src="js/lessons-81-90.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
